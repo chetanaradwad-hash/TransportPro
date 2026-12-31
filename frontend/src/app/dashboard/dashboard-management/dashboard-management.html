@@ -1,0 +1,114 @@
+
+<div class="dashboard-page">
+
+  <!-- HEADER -->
+  <div class="dashboard-header">
+    <div>
+      <span class="dashboard-label">TRANSPORTPRO / OVERVIEW</span>
+      <h1>Dashboard</h1>
+      <p>Welcome back! Here's your transport business overview.</p>
+    </div>
+
+    <button class="refresh-btn" type="button" (click)="loadDashboard()">
+      ↻ Refresh Data
+    </button>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-heading">
+    <div>
+      <h2>Business Overview</h2>
+      <p>Track your fleet and business activities.</p>
+    </div>
+    <span class="live-status">● LIVE OVERVIEW</span>
+  </div>
+
+  <!-- DASHBOARD CARDS -->
+  <div class="dashboard-container">
+
+    <div class="dashboard-card vehicles">
+      <div class="card-top">
+        <div class="card-icon">🚛</div>
+        <span class="card-tag">FLEET</span>
+      </div>
+      <div class="card-info">
+        <p>Total Vehicles</p>
+        <h1>{{ dashboard.totalVehicles }}</h1>
+        <span>Registered Vehicles</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card drivers">
+      <div class="card-top">
+        <div class="card-icon">👨‍✈️</div>
+        <span class="card-tag">TEAM</span>
+      </div>
+      <div class="card-info">
+        <p>Total Drivers</p>
+        <h1>{{ dashboard.totalDrivers }}</h1>
+        <span>Registered Drivers</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card customers">
+      <div class="card-top">
+        <div class="card-icon">👥</div>
+        <span class="card-tag">CLIENTS</span>
+      </div>
+      <div class="card-info">
+        <p>Total Customers</p>
+        <h1>{{ dashboard.totalCustomers }}</h1>
+        <span>Customer Records</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card bookings">
+      <div class="card-top">
+        <div class="card-icon">📋</div>
+        <span class="card-tag">ORDERS</span>
+      </div>
+      <div class="card-info">
+        <p>Total Bookings</p>
+        <h1>{{ dashboard.totalBookings }}</h1>
+        <span>All Bookings</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card trips">
+      <div class="card-top">
+        <div class="card-icon">🛣️</div>
+        <span class="card-tag">JOURNEY</span>
+      </div>
+      <div class="card-info">
+        <p>Total Trips</p>
+        <h1>{{ dashboard.totalTrips }}</h1>
+        <span>All Trips</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card payments">
+      <div class="card-top">
+        <div class="card-icon">💳</div>
+        <span class="card-tag">INCOME</span>
+      </div>
+      <div class="card-info">
+        <p>Total Payments</p>
+        <h1>{{ dashboard.totalPayments }}</h1>
+        <span>Payment Records</span>
+      </div>
+    </div>
+
+    <div class="dashboard-card expenses">
+      <div class="card-top">
+        <div class="card-icon">💰</div>
+        <span class="card-tag">COSTS</span>
+      </div>
+      <div class="card-info">
+        <p>Total Expenses</p>
+        <h1>{{ dashboard.totalExpenses }}</h1>
+        <span>Expense Records</span>
+      </div>
+    </div>
+
+  </div>
+</div>

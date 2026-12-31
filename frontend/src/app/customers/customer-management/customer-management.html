@@ -1,0 +1,77 @@
+
+<div class="customer-container">
+  <h2>Customer Management</h2>
+
+  <h3>{{ editingId ? 'Edit Customer' : 'Add New Customer' }}</h3>
+
+  <form (ngSubmit)="saveCustomer()">
+    <input
+      type="text"
+      name="customerName"
+      [(ngModel)]="customer.customerName"
+      placeholder="Customer Name"
+      required
+    />
+
+    <input
+      type="text"
+      name="mobileNumber"
+      [(ngModel)]="customer.mobileNumber"
+      placeholder="Mobile Number"
+      required
+    />
+
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="customer.email"
+      placeholder="Email"
+    />
+
+    <input
+      type="text"
+      name="address"
+      [(ngModel)]="customer.address"
+      placeholder="Address"
+    />
+
+    <button type="submit">
+      {{ editingId ? 'Update Customer' : 'Add Customer' }}
+    </button>
+
+    <button type="button" (click)="resetForm()">Clear</button>
+  </form>
+
+  <h3>Customer List</h3>
+
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of customers">
+        <td>{{ item.id }}</td>
+        <td>{{ item.customerName }}</td>
+        <td>{{ item.mobileNumber }}</td>
+        <td>{{ item.email }}</td>
+        <td>{{ item.address }}</td>
+        <td>
+          <button type="button" (click)="editCustomer(item)">Edit</button>
+          <button type="button" (click)="deleteCustomer(item.id)">Delete</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="customers.length === 0">
+        <td colspan="6">No Customers Found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

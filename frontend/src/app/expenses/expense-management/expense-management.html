@@ -1,0 +1,87 @@
+<h2>Expense Management</h2>
+
+<form (ngSubmit)="saveExpense()">
+
+  <label>Trip:</label>
+  <select name="tripId" [(ngModel)]="expense.tripId" required>
+    <option [ngValue]="null">Select Trip</option>
+    <option *ngFor="let t of trips" [ngValue]="t.id">
+      Trip #{{ t.id }}
+    </option>
+  </select>
+
+  <br><br>
+
+  <label>Expense Type:</label>
+  <select name="expenseType" [(ngModel)]="expense.expenseType">
+    <option value="FUEL">Fuel</option>
+    <option value="TOLL">Toll</option>
+    <option value="FOOD">Food</option>
+    <option value="MAINTENANCE">Maintenance</option>
+    <option value="OTHER">Other</option>
+  </select>
+
+  <br><br>
+
+  <label>Amount:</label>
+  <input type="number" name="amount"
+    [(ngModel)]="expense.amount" min="1" required>
+
+  <br><br>
+
+  <label>Expense Date:</label>
+  <input type="date" name="expenseDate"
+    [(ngModel)]="expense.expenseDate" required>
+
+  <br><br>
+
+  <label>Description:</label>
+  <input type="text" name="description"
+    [(ngModel)]="expense.description">
+
+  <br><br>
+
+  <button type="submit">
+    {{ editingId ? 'Update Expense' : 'Add Expense' }}
+  </button>
+
+  <button type="button" (click)="resetForm()">Clear</button>
+
+</form>
+
+<hr>
+
+<h2>Expense List</h2>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Trip ID</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let e of expenses">
+      <td>{{ e.id }}</td>
+      <td>{{ e.tripId }}</td>
+      <td>{{ e.expenseType }}</td>
+      <td>{{ e.amount }}</td>
+      <td>{{ e.expenseDate }}</td>
+      <td>{{ e.description }}</td>
+      <td>
+        <button type="button" (click)="editExpense(e)">Edit</button>
+        <button type="button" (click)="deleteExpense(e.id)">Delete</button>
+      </td>
+    </tr>
+
+    <tr *ngIf="expenses.length === 0">
+      <td colspan="7">No Expenses Found</td>
+    </tr>
+  </tbody>
+</table>

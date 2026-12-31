@@ -1,0 +1,87 @@
+<h2>Payment Management</h2>
+
+<form (ngSubmit)="savePayment()">
+
+  <label>Booking:</label>
+  <select name="bookingId" [(ngModel)]="payment.bookingId" required>
+    <option [ngValue]="null">Select Booking</option>
+    <option *ngFor="let b of bookings" [ngValue]="b.id">
+      Booking #{{ b.id }}
+    </option>
+  </select>
+
+  <br><br>
+
+  <label>Amount:</label>
+  <input type="number" name="amount"
+    [(ngModel)]="payment.amount" min="1" required>
+
+  <br><br>
+
+  <label>Payment Date:</label>
+  <input type="date" name="paymentDate"
+    [(ngModel)]="payment.paymentDate" required>
+
+  <br><br>
+
+  <label>Payment Method:</label>
+  <select name="paymentMethod" [(ngModel)]="payment.paymentMethod">
+    <option value="CASH">Cash</option>
+    <option value="UPI">UPI</option>
+    <option value="CARD">Card</option>
+  </select>
+
+  <br><br>
+
+  <label>Payment Status:</label>
+  <select name="paymentStatus" [(ngModel)]="payment.paymentStatus">
+    <option value="PENDING">Pending</option>
+    <option value="PAID">Paid</option>
+  </select>
+
+  <br><br>
+
+  <button type="submit">
+    {{ editingId ? 'Update Payment' : 'Add Payment' }}
+  </button>
+
+  <button type="button" (click)="resetForm()">Clear</button>
+
+</form>
+
+<hr>
+
+<h2>Payment List</h2>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Booking ID</th>
+      <th>Amount</th>
+      <th>Date</th>
+      <th>Method</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let p of payments">
+      <td>{{ p.id }}</td>
+      <td>{{ p.bookingId }}</td>
+      <td>{{ p.amount }}</td>
+      <td>{{ p.paymentDate }}</td>
+      <td>{{ p.paymentMethod }}</td>
+      <td>{{ p.paymentStatus }}</td>
+      <td>
+        <button type="button" (click)="editPayment(p)">Edit</button>
+        <button type="button" (click)="deletePayment(p.id)">Delete</button>
+      </td>
+    </tr>
+
+    <tr *ngIf="payments.length === 0">
+      <td colspan="7">No Payments Found</td>
+    </tr>
+  </tbody>
+</table>

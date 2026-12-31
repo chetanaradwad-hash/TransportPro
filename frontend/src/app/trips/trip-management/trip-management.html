@@ -1,0 +1,118 @@
+<h2>Trip Management</h2>
+
+<form (ngSubmit)="saveTrip()">
+
+  <label>Booking:</label>
+  <select name="bookingId" [(ngModel)]="trip.bookingId" required>
+    <option [ngValue]="null">Select Booking</option>
+    <option *ngFor="let b of bookings" [ngValue]="b.id">
+      Booking #{{ b.id }}
+    </option>
+  </select>
+
+  <br><br>
+
+  <label>Driver:</label>
+  <select name="driverId" [(ngModel)]="trip.driverId" required>
+    <option [ngValue]="null">Select Driver</option>
+    <option *ngFor="let d of drivers" [ngValue]="d.id">
+      {{ d.driverName }}
+    </option>
+  </select>
+
+  <br><br>
+
+  <label>Vehicle:</label>
+  <select name="vehicleId" [(ngModel)]="trip.vehicleId" required>
+    <option [ngValue]="null">Select Vehicle</option>
+    <option *ngFor="let v of vehicles" [ngValue]="v.id">
+      {{ v.registrationNumber }} - {{ v.vehicleType }}
+    </option>
+  </select>
+
+  <br><br>
+
+  <label>Start Location:</label>
+  <input type="text" name="startLocation"
+    [(ngModel)]="trip.startLocation" required>
+
+  <br><br>
+
+  <label>Destination:</label>
+  <input type="text" name="destination"
+    [(ngModel)]="trip.destination" required>
+
+  <br><br>
+
+  <label>Start Date:</label>
+  <input type="date" name="startDate"
+    [(ngModel)]="trip.startDate" required>
+
+  <br><br>
+
+  <label>End Date:</label>
+  <input type="date" name="endDate"
+    [(ngModel)]="trip.endDate" required>
+
+  <br><br>
+
+  <label>Trip Status:</label>
+  <select name="tripStatus" [(ngModel)]="trip.tripStatus">
+    <option value="PLANNED">Planned</option>
+    <option value="IN_PROGRESS">In Progress</option>
+    <option value="COMPLETED">Completed</option>
+    <option value="CANCELLED">Cancelled</option>
+  </select>
+
+  <br><br>
+
+  <button type="submit">
+    {{ editingId ? 'Update Trip' : 'Add Trip' }}
+  </button>
+
+  <button type="button" (click)="resetForm()">Clear</button>
+
+</form>
+
+<hr>
+
+<h2>Trip List</h2>
+
+<table border="1" cellpadding="10">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Booking</th>
+      <th>Driver</th>
+      <th>Vehicle</th>
+      <th>Start</th>
+      <th>Destination</th>
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let t of trips">
+      <td>{{ t.id }}</td>
+      <td>{{ t.bookingId }}</td>
+      <td>{{ t.driverId }}</td>
+      <td>{{ t.vehicleId }}</td>
+      <td>{{ t.startLocation }}</td>
+      <td>{{ t.destination }}</td>
+      <td>{{ t.startDate }}</td>
+      <td>{{ t.endDate }}</td>
+      <td>{{ t.tripStatus }}</td>
+      <td>
+        <button type="button" (click)="editTrip(t)">Edit</button>
+        <button type="button" (click)="deleteTrip(t.id)">Delete</button>
+      </td>
+    </tr>
+
+    <tr *ngIf="trips.length === 0">
+      <td colspan="10">No Trips Found</td>
+    </tr>
+  </tbody>
+</table>

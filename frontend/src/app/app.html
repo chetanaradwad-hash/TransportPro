@@ -1,0 +1,107 @@
+
+<div class="vehicle-page">
+
+  <div class="vehicle-header">
+    <div>
+      <span class="page-label">TRANSPORTPRO / FLEET</span>
+      <h1>Vehicle Management</h1>
+      <p>Manage and monitor all your fleet vehicles.</p>
+    </div>
+
+    <button type="button" class="add-vehicle-btn" routerLink="/vehicles/add">
+      + Add New Vehicle
+    </button>
+  </div>
+
+  <!-- SUMMARY CARD -->
+  <div class="vehicle-summary">
+    <div class="summary-icon">🚛</div>
+    <div>
+      <span>Total Registered Vehicles</span>
+      <h2>{{ vehicles.length }}</h2>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <p class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <!-- VEHICLE TABLE -->
+  <div class="vehicle-table-card">
+
+    <div class="table-heading">
+      <div>
+        <h2>Fleet Vehicles</h2>
+        <p>Complete list of registered vehicles.</p>
+      </div>
+      <span class="record-count">{{ vehicles.length }} Records</span>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>REGISTRATION NUMBER</th>
+            <th>VEHICLE TYPE</th>
+            <th>CAPACITY</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let vehicle of vehicles">
+            <td>
+              <div class="registration-cell">
+                <span class="vehicle-small-icon">🚚</span>
+                <strong>{{ vehicle.registrationNumber }}</strong>
+              </div>
+            </td>
+
+            <td>{{ vehicle.vehicleType }}</td>
+
+            <td>{{ vehicle.capacity }}</td>
+
+            <td>
+              <span class="status" [ngClass]="{
+                'available': vehicle.status === 'AVAILABLE',
+                'other-status': vehicle.status !== 'AVAILABLE'
+              }">
+                {{ vehicle.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+                <button
+                  type="button"
+                  class="edit-btn"
+                  (click)="editVehicle(vehicle)">
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete-btn"
+                  (click)="deleteVehicle(vehicle.id)">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-message" *ngIf="vehicles.length === 0 && !errorMessage">
+      <div class="empty-icon">🚛</div>
+      <h3>No Vehicles Found</h3>
+      <p>Start by adding your first vehicle to the fleet.</p>
+      <button type="button" routerLink="/vehicles/add">
+        + Add Vehicle
+      </button>
+    </div>
+
+  </div>
+</div>

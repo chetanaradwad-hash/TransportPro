@@ -1,0 +1,76 @@
+<div class="driver-container">
+  <h2>Driver Management</h2>
+
+  <form (ngSubmit)="saveDriver()">
+    <input
+      type="text"
+      name="fullName"
+      [(ngModel)]="fullName"
+      placeholder="Driver name"
+      required
+    />
+
+    <input
+      type="text"
+      name="licenseNumber"
+      [(ngModel)]="licenseNumber"
+      placeholder="License number"
+      required
+    />
+
+    <input
+      type="tel"
+      name="phone"
+      [(ngModel)]="phone"
+      placeholder="Phone number"
+      required
+    />
+
+    <select name="status" [(ngModel)]="status" required>
+      <option value="AVAILABLE">Available</option>
+      <option value="ON_TRIP">On trip</option>
+      <option value="INACTIVE">Inactive</option>
+    </select>
+
+    <button type="submit">
+      {{ editingId !== null ? 'Update Driver' : 'Add Driver' }}
+    </button>
+
+    <button
+      type="button"
+      *ngIf="editingId !== null"
+      (click)="resetForm()"
+    >
+      Cancel
+    </button>
+  </form>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <table *ngIf="drivers.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>License</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let driver of drivers">
+        <td>{{ driver.fullName }}</td>
+        <td>{{ driver.licenseNumber }}</td>
+        <td>{{ driver.phone }}</td>
+        <td>{{ driver.status }}</td>
+        <td>
+          <button type="button" (click)="editDriver(driver)">Edit</button>
+          <button type="button" (click)="deleteDriver(driver.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="drivers.length === 0">अजून driver नोंदवलेला नाही.</p>
+</div>

@@ -1,0 +1,103 @@
+
+
+<div class="booking-container">
+  <h2>Booking Management</h2>
+
+  <h3>{{ editingId ? 'Edit Booking' : 'Create New Booking' }}</h3>
+
+  <form (ngSubmit)="saveBooking()">
+
+    <label>Customer</label>
+    <select name="customerId" [(ngModel)]="booking.customerId" required>
+      <option [ngValue]="null">Select Customer</option>
+      <option *ngFor="let customer of customers" [ngValue]="customer.id">
+        {{ customer.customerName }}
+      </option>
+    </select>
+
+    <label>Vehicle</label>
+    <select name="vehicleId" [(ngModel)]="booking.vehicleId" required>
+      <option [ngValue]="null">Select Vehicle</option>
+      <option *ngFor="let vehicle of vehicles" [ngValue]="vehicle.id">
+        {{ vehicle.registrationNumber }} - {{ vehicle.vehicleType }}
+      </option>
+    </select>
+
+    <label>Pickup Location</label>
+    <input
+      type="text"
+      name="pickupLocation"
+      [(ngModel)]="booking.pickupLocation"
+      placeholder="Pickup Location"
+      required
+    />
+
+    <label>Drop Location</label>
+    <input
+      type="text"
+      name="dropLocation"
+      [(ngModel)]="booking.dropLocation"
+      placeholder="Drop Location"
+      required
+    />
+
+    <label>Booking Date</label>
+    <input
+      type="date"
+      name="bookingDate"
+      [(ngModel)]="booking.bookingDate"
+      required
+    />
+
+    <label>Status</label>
+    <select name="bookingStatus" [(ngModel)]="booking.bookingStatus">
+      <option value="PENDING">Pending</option>
+      <option value="CONFIRMED">Confirmed</option>
+      <option value="COMPLETED">Completed</option>
+      <option value="CANCELLED">Cancelled</option>
+    </select>
+
+    <button type="submit">
+      {{ editingId ? 'Update Booking' : 'Add Booking' }}
+    </button>
+
+    <button type="button" (click)="resetForm()">Clear</button>
+  </form>
+
+  <h3>Booking List</h3>
+
+  <table border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Customer ID</th>
+        <th>Vehicle ID</th>
+        <th>Pickup</th>
+        <th>Drop</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of bookings">
+        <td>{{ item.id }}</td>
+        <td>{{ item.customerId }}</td>
+        <td>{{ item.vehicleId }}</td>
+        <td>{{ item.pickupLocation }}</td>
+        <td>{{ item.dropLocation }}</td>
+        <td>{{ item.bookingDate }}</td>
+        <td>{{ item.bookingStatus }}</td>
+        <td>
+          <button type="button" (click)="editBooking(item)">Edit</button>
+          <button type="button" (click)="deleteBooking(item.id)">Delete</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="bookings.length === 0">
+        <td colspan="8">No Bookings Found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

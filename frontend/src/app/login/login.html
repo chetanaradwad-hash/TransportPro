@@ -1,0 +1,81 @@
+<div class="login-page">
+
+  <section class="brand-panel">
+    <div class="brand-logo">
+      <span class="logo-icon">🚛</span>
+      <div>
+        <h1>Transport<span>Pro</span></h1>
+        <p>SMART FLEET. SMART BUSINESS.</p>
+      </div>
+    </div>
+
+    <div class="brand-content">
+      <span class="welcome-tag">WELCOME TO TRANSPORTPRO</span>
+      <h2>Smarter Logistics.<br>Stronger Business.</h2>
+      <p>
+        Manage your fleet, track trips and grow your
+        transport business with TransportPro.
+      </p>
+
+      <div class="truck-illustration">🚚</div>
+
+      <div class="features">
+        <p>✓ Fleet Management</p>
+        <p>✓ Trip & Expense Management</p>
+        <p>✓ Customer Management</p>
+        <p>✓ Secure Admin Access</p>
+      </div>
+    </div>
+
+    <div class="brand-footer">
+      © 2026 TransportPro. All rights reserved.
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="login-card">
+
+      <div class="login-icon">🚛</div>
+
+      <h1>Welcome Back!</h1>
+      <p class="login-subtitle">Login to your admin account</p>
+
+      <form (ngSubmit)="login()">
+
+        <label>Username</label>
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          required
+        />
+
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your password"
+          required
+        />
+
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Logging in...' : 'Login to Dashboard →' }}
+        </button>
+
+      </form>
+
+      <div class="login-bottom">
+        <span>🔒 Secure Admin Login</span>
+        <p>Powered by TransportPro</p>
+      </div>
+
+    </div>
+  </section>
+
+</div>

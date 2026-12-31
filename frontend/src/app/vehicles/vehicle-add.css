@@ -1,0 +1,208 @@
+
+.vehicle-form-page {
+  width: 100%;
+  animation: vehicleEnter 0.4s ease;
+}
+
+.vehicle-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(120deg, #fff, #fff7ef);
+  padding: 25px 30px;
+  border-radius: 15px;
+  border: 1px solid #e8edf3;
+  border-left: 5px solid #f28b35;
+  margin-bottom: 25px;
+}
+
+.page-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #f28b35;
+  letter-spacing: 1px;
+}
+
+.vehicle-page-header h1 {
+  color: #142238;
+  font-size: 27px;
+  margin: 9px 0 5px;
+}
+
+.vehicle-page-header p {
+  color: #8792a3;
+  margin: 0;
+}
+
+.vehicle-header-icon {
+  font-size: 43px;
+  background: #fff0df;
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.vehicle-form-card {
+  max-width: 760px;
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+  box-shadow: 0 5px 22px rgba(20,34,56,.05);
+}
+
+.form-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.form-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: #fff2e6;
+  border-radius: 13px;
+  font-size: 25px;
+}
+
+.form-heading h2 {
+  color: #142238;
+  font-size: 20px;
+  margin: 0 0 6px;
+}
+
+.form-heading p {
+  color: #8792a3;
+  font-size: 13px;
+  margin: 0;
+}
+
+.form-divider {
+  height: 1px;
+  background: #edf0f4;
+  margin: 25px 0;
+}
+
+.form-field {
+  margin-bottom: 21px;
+}
+
+.form-field label {
+  display: block;
+  color: #253247;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  max-width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #dfe5ed;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #253247;
+  outline: none;
+  font-size: 14px;
+  transition: .25s;
+  margin: 0;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #f28b35;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(242,139,53,.12);
+}
+
+.form-field small {
+  display: block;
+  color: #9aa4b2;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f4;
+}
+
+.form-actions button {
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+  margin: 0;
+}
+
+.form-actions button[type="submit"] {
+  background: #f28b35;
+  color: #fff;
+}
+
+.form-actions button[type="submit"]:hover {
+  background: #df7622;
+  transform: translateY(-2px);
+}
+
+.form-actions button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.form-actions .cancel-btn {
+  background: #edf0f4;
+  color: #253247;
+}
+
+.form-actions .cancel-btn:hover {
+  background: #dfe5ed;
+}
+
+.error-message {
+  color: #dc4c55;
+  background: #fff0f1;
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 13px;
+}
+
+@keyframes vehicleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicle-page-header {
+    padding: 20px;
+  }
+
+  .vehicle-form-card {
+    padding: 20px;
+  }
+
+  .vehicle-header-icon {
+    font-size: 30px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

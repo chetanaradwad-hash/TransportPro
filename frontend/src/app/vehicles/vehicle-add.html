@@ -1,0 +1,79 @@
+
+<div class="vehicle-form-page">
+
+  <div class="vehicle-page-header">
+    <div>
+      <span class="page-label">FLEET MANAGEMENT / VEHICLES</span>
+      <h1>Add New Vehicle</h1>
+      <p>Register and manage your transport fleet.</p>
+    </div>
+    <div class="vehicle-header-icon">🚛</div>
+  </div>
+
+  <div class="vehicle-form-card">
+
+    <div class="form-heading">
+      <div class="form-icon">🚚</div>
+      <div>
+        <h2>Vehicle Information</h2>
+        <p>Enter the details below to register a new vehicle.</p>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+
+    <form (ngSubmit)="saveVehicle()">
+
+      <div class="form-field">
+        <label>Registration Number</label>
+        <input
+          type="text"
+          name="registrationNumber"
+          [(ngModel)]="registrationNumber"
+          placeholder="e.g. MH12AB1234"
+          required
+        />
+        <small>Enter the vehicle registration number.</small>
+      </div>
+
+      <div class="form-field">
+        <label>Vehicle Type</label>
+        <select name="vehicleType" [(ngModel)]="vehicleType" required>
+          <option value="">Select Vehicle Type</option>
+          <option value="Truck">Truck</option>
+          <option value="Mini Truck">Mini Truck</option>
+          <option value="Trailer">Trailer</option>
+          <option value="Tempo">Tempo</option>
+          <option value="Pickup">Pickup</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Capacity</label>
+        <input
+          type="number"
+          name="capacity"
+          [(ngModel)]="capacity"
+          placeholder="Enter capacity"
+          required
+        />
+        <small>Enter the vehicle capacity as per your records.</small>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="loading">
+          {{ loading ? 'Saving...' : '✓ Save Vehicle' }}
+        </button>
+
+        <button type="button" class="cancel-btn" (click)="cancel()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
